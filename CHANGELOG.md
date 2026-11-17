@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/hub` knows that the official catalog works with no setup, and shows results as short cards with the web page of each package. Ships with `@agenteca/mcp` 0.2.0, once it is on npm.
+
 ## [0.1.0] - 2026-11-14
 
 ### Added

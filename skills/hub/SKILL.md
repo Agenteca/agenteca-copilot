@@ -27,6 +27,16 @@ Always answer in the user's language.
 
 With no argument, or with `/hub help`, explain these subcommands in a few lines.
 
+## Presenting results
+
+Show search results the way the Agenteca site does: one short card per package, most relevant first, at most ten.
+
+- First line: the package name in bold, its version, and the tools it works with.
+- Second line: its description, as given.
+- Third line: the name to install (`name@registry`) and, when the result has one, the link to its page on the catalog site, where the user can read every file before installing.
+
+Do not invent ratings, download counts or other details the results do not give.
+
 A package is named `owner/repo`, `owner/repo@tag`, a git URL, a local path, or `name@registry` for a catalog entry.
 
 ## The one hard rule: plan first, consent second
@@ -47,7 +57,7 @@ Never call the tool with a `planHash` on your own initiative. Agreement to one p
 - **Hand-edited file**: name each file and ask, file by file, whether they accept losing it. Pass in `overwrite` only the ones they accepted.
 - **`PLAN_CHANGED` error**: the repository changed since the plan. Do step 1 again and show the new plan.
 - **No target tool detected**: ask which tools to install for (`claude`, `codex`, `copilot`, `cursor`) and pass them in `tools`.
-- **No registry configured**: `catalog_search` finds nothing. The user adds a registry themselves with `ahub registry add <url>`; you can still install by `owner/repo`.
+- **Catalogs**: the official Agenteca catalog is searched with no setup. A team can add its own catalog with `ahub registry add <url>` (the user runs it themselves). If the user turned every catalog off, `catalog_search` warns `NO_REGISTRY`; you can still install by `owner/repo`.
 
 ## What you do not do
 
