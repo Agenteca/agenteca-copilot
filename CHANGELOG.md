@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `/hub` with no argument opens the catalog (`catalog_browse`), shown as an interactive view in hosts that support MCP Apps.
+
 ### Changed
 
 - `/hub` knows that the official catalog works with no setup, and shows results as short cards with the web page of each package. Ships with `@agenteca/mcp` 0.2.0, once it is on npm.

@@ -17,6 +17,7 @@ Always answer in the user's language.
 
 | The user types | MCP tool to call |
 |---|---|
+| `/hub` or `/hub browse` | `catalog_browse` (an interactive catalog in hosts that show it) |
 | `/hub search <words>` | `catalog_search` |
 | `/hub info <package>` | `package_info` (with `includeFiles: true` when they want to read the content) |
 | `/hub install <package>` | `package_install` |
@@ -25,7 +26,11 @@ Always answer in the user's language.
 | `/hub list` | `list_installed` |
 | `/hub outdated` | `list_outdated` |
 
-With no argument, or with `/hub help`, explain these subcommands in a few lines.
+With `/hub help`, explain these subcommands in a few lines. With no argument, open the catalog with `catalog_browse`.
+
+## When the catalog is shown as a view
+
+Some hosts show `catalog_browse`, `package_info` and the install tools as an interactive view. The user can then search and click "Install" there; the view asks for the plan and applies it only when the user clicks "Apply this plan". When the user does that, do not call the tool again yourself: just confirm what was done. A plan you obtained yourself is only displayed by the view; applying it still needs the user's answer in the conversation.
 
 ## Presenting results
 
