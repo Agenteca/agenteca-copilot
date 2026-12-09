@@ -61,7 +61,7 @@ Never call the tool with a `planHash` on your own initiative. Agreement to one p
 - **Blocking scan** (a critical finding, such as invisible text): say so plainly and quote the finding and the file. You cannot force the installation, and must not look for another way to do it. If the user still wants it after reading the file, they can run `ahub add <package> --allow-unsafe` themselves in a terminal.
 - **Hand-edited file**: name each file and ask, file by file, whether they accept losing it. Pass in `overwrite` only the ones they accepted.
 - **`PLAN_CHANGED` error**: the repository changed since the plan. Do step 1 again and show the new plan.
-- **No target tool detected**: ask which tools to install for (`claude`, `codex`, `copilot`, `cursor`) and pass them in `tools`.
+- **No target tool detected**: ask which tools to install for (`claude`, `codex`, `copilot`, `cursor`, `opencode`) and pass them in `tools`.
 - **Catalogs**: the official Agenteca catalog is searched with no setup. A team can add its own catalog with `ahub registry add <url>` (the user runs it themselves). If the user turned every catalog off, `catalog_search` warns `NO_REGISTRY`; you can still install by `owner/repo`.
 
 ## What you do not do
