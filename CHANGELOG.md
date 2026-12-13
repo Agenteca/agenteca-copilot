@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Added
 
 - `/hub` with no argument opens the catalog (`catalog_browse`), shown as an interactive view in hosts that support MCP Apps.
@@ -9,7 +11,7 @@
 ### Changed
 
 - The `hub` skill lists OpenCode (`opencode`) among the tools to install for.
-- `/hub` knows that the official catalog works with no setup, and shows results as short cards with the web page of each package. Ships with `@agenteca/mcp` 0.2.0, once it is on npm.
+- `/hub` knows that the official catalog works with no setup, and shows results as short cards with the web page of each package. Starts `@agenteca/mcp` 0.2.0.
 
 ## [0.1.0] - 2026-11-14
 
