@@ -1,12 +1,8 @@
 {
   "mcpServers": {
     "agenteca": {
-      "type": "local",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@agenteca/mcp@0.2.0"
-      ],
+      "type": "http",
+      "url": "https://agenteca.org/mcp",
       "tools": [
         "*"
       ]

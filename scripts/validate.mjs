@@ -53,13 +53,17 @@ for (const dir of readdirSync('skills', { withFileTypes: true }).filter((d) => d
   check(!/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]|[\u{E0000}-\u{E007F}]/u.test(text), `${file}: invisible character found`);
 }
 
-// Declared MCP server.
+// Declared MCP server: the hosted Agenteca server, nothing started on the user's computer.
 const mcp = readJson(config.mcp);
 if (mcp) {
   const server = mcp.mcpServers?.agenteca;
-  check(server && typeof server.command === 'string' && Array.isArray(server.args), `${config.mcp}: "agenteca" server badly declared`);
-  const pkg = (server?.args ?? []).find((a) => a.startsWith('@agenteca/mcp'));
-  check(/^@agenteca\/mcp@\d+\.\d+\.\d+$/.test(pkg ?? ''), `${config.mcp}: @agenteca/mcp must be pinned to an exact version (found: ${pkg})`);
+  check(server && server.url === 'https://agenteca.org/mcp' && server.command === undefined, `${config.mcp}: "agenteca" must be the hosted server https://agenteca.org/mcp, with no local command`);
+}
+
+// The skill pins the version of ahub it runs.
+for (const file of ['skills/hub/SKILL.md', '.apm/skills/hub/SKILL.md'].filter((f) => existsSync(f))) {
+  const pins = [...readFileSync(file, 'utf8').matchAll(/@agenteca\/cli@([^\s`]+)/g)].map((m) => m[1]);
+  check(pins.length > 0 && pins.every((v) => /^\d+\.\d+\.\d+$/.test(v)) && new Set(pins).size === 1, `${file}: @agenteca/cli must be pinned to one exact version (found: ${[...new Set(pins)].join(', ')})`);
 }
 
 if (errors.length > 0) {
