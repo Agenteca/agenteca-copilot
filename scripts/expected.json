@@ -3,5 +3,6 @@
   "agentPlugins": true,
   "manifests": [],
   "marketplace": ".github/plugin/marketplace.json",
-  "mcp": ".mcp.json"
+  "mcp": ".mcp.json",
+  "agentPluginsMcp": "mcp.json"
 }

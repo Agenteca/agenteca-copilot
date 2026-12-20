@@ -50,11 +50,12 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 | `plugin.json`                     | Manifest in the Agent Plugins standard                            |
 | `.github/plugin/marketplace.json` | Marketplace in the Copilot CLI format                             |
 | `skills/hub/SKILL.md`             | The `hub` skill                                                   |
-| `.mcp.json`                       | Declaration of the hosted MCP server (`https://agenteca.org/mcp`) |
+| `mcp.json`                        | Declaration of the hosted MCP server (`https://agenteca.org/mcp`), Agent Plugins 1.0 format |
+| `.mcp.json`                       | Same declaration, for versions of Copilot CLI that read the older layout |
 
 ## Status
 
-Version 0.3.2. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.4.2. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Copilot CLI was not installed on the development machine, so loading the plugin and calling the skill have not been tried in the tool.
+Version 0.3.3. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.4.2. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Copilot CLI was not installed on the development machine, so loading the plugin and calling the skill have not been tried in the tool.
 
 ## Development
 

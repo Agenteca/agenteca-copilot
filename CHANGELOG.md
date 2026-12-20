@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-20
+
+### Fixed
+
+- The hosted Agenteca MCP server is declared in `mcp.json` at the plugin root, in the Agent Plugins 1.0 format (`$schema`, `streamable-http`): with an Agent Plugins `plugin.json`, Copilot CLI reads only that file. `.mcp.json` stays for older versions.
+
 ## [0.3.2] - 2026-12-20
 
 ### Changed

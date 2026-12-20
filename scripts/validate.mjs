@@ -60,6 +60,17 @@ if (mcp) {
   check(server && server.url === 'https://agenteca.org/mcp' && server.command === undefined, `${config.mcp}: "agenteca" must be the hosted server https://agenteca.org/mcp, with no local command`);
 }
 
+// Agent Plugins: the MCP configuration Copilot reads, at the plugin root (mcp.json, with its $schema).
+if (config.agentPluginsMcp) {
+  const m = readJson(config.agentPluginsMcp);
+  if (m) {
+    check(m.$schema === 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json', `${config.agentPluginsMcp}: Agent Plugins MCP $schema expected`);
+    check(Object.keys(m).every((k) => ['$schema', 'mcpServers'].includes(k)), `${config.agentPluginsMcp}: only $schema and mcpServers are allowed`);
+    const server = m.mcpServers?.agenteca;
+    check(server?.type === 'streamable-http' && server?.url === 'https://agenteca.org/mcp' && Object.keys(server).every((k) => ['type', 'url', 'headers'].includes(k)), `${config.agentPluginsMcp}: "agenteca" must be a streamable-http server at https://agenteca.org/mcp`);
+  }
+}
+
 // The skill pins the version of ahub it runs.
 for (const file of ['skills/hub/SKILL.md', '.apm/skills/hub/SKILL.md'].filter((f) => existsSync(f))) {
   const pins = [...readFileSync(file, 'utf8').matchAll(/@agenteca\/cli@([^\s`]+)/g)].map((m) => m[1]);
