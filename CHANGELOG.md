@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-20
+
+### Changed
+
+- The skill runs `@agenteca/cli` 0.4.2: the catalog's descriptions come in the language of ahub when they are translated, and `curl … | sh` in the documentation of a package is only a warning, so official skills that show the installer of their tool can be installed.
+
 ## [0.3.1] - 2026-12-19
 
 ### Changed
