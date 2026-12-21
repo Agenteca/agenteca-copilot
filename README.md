@@ -1,6 +1,6 @@
 # agenteca-copilot
 
-The Agenteca plugin for **GitHub Copilot CLI**. It adds the `/hub` command and connects to the hosted Agenteca MCP server, so you can search, inspect, install, update and remove AI agent packages without leaving the tool.
+The Agenteca plugin for **GitHub Copilot CLI**. It adds the `/agenteca:hub` command and connects to the hosted Agenteca MCP server, so you can search, inspect, install, update and remove AI agent packages without leaving the tool.
 
 Agenteca is a catalog and manager for agent packages: skills, agents, commands, hooks and MCP servers, installed from git repositories into Claude Code, Codex, GitHub Copilot and Cursor. Packages follow the OpenAPM format.
 
@@ -16,16 +16,16 @@ copilot plugin install agenteca@agenteca
 
 ## Use
 
-| Command                      | What it does                                               |
-| ---------------------------- | ---------------------------------------------------------- |
-| `/hub search <words>`        | Search the catalog                                         |
-| `/hub info <package>`        | Show what a package contains before installing it          |
-| `/hub install <package>`     | Install, after showing the plan and getting your agreement |
-| `/hub update [package]`      | Update                                                     |
-| `/hub remove <package>`      | Remove the package and its files                           |
-| `/hub list`, `/hub outdated` | Installed packages, available updates                      |
+| Command                                        | What it does                                               |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| `/agenteca:hub search <words>`                 | Search the catalog                                         |
+| `/agenteca:hub info <package>`                 | Show what a package contains before installing it          |
+| `/agenteca:hub install <package>`              | Install, after showing the plan and getting your agreement |
+| `/agenteca:hub update [package]`               | Update                                                     |
+| `/agenteca:hub remove <package>`               | Remove the package and its files                           |
+| `/agenteca:hub list`, `/agenteca:hub outdated` | Installed packages, available updates                      |
 
-Copilot CLI does not document a namespace for plugin skills: the skill is called `hub`.
+Copilot CLI names plugin skills after the plugin: the command is `/agenteca:hub` (`/hub` alone is not found). You can also just ask, for example "find a skill that reviews pull requests".
 
 ## What this plugin connects to, runs and writes
 
@@ -55,7 +55,9 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.3.3. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.4.2. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Copilot CLI was not installed on the development machine, so loading the plugin and calling the skill have not been tried in the tool.
+Version 0.3.4. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.4.2. `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes.
+
+Tried on 21 December 2026 in Copilot CLI 1.0.129, with the commands under Install: the plugin installs with 1 skill, `copilot skill list` shows `hub`, `copilot mcp list` shows the `agenteca` server, which connects and offers its 3 tools, and `/agenteca:hub` is offered as a command. Not tried: a conversation with a model, which needs a Copilot subscription.
 
 ## Development
 

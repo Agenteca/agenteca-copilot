@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-21
+
+### Fixed
+
+- The command is `/agenteca:hub`: Copilot CLI names plugin skills after the plugin, and `/hub` alone is not found. The skill and the README say so.
+
+### Changed
+
+- The README records what was tried in Copilot CLI 1.0.129: installation, the `hub` skill, the connected MCP server and its 3 tools, and the `/agenteca:hub` command.
+
 ## [0.3.3] - 2026-12-20
 
 ### Fixed

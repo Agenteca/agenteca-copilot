@@ -1,11 +1,11 @@
 ---
 name: hub
-description: Search, inspect, install, update or remove AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Use when the user types /hub, or asks to find, install or update a shared agent, skill, command, hook or MCP server.
+description: Search, inspect, install, update or remove AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Use when the user types /agenteca:hub, or asks to find, install or update a shared agent, skill, command, hook or MCP server.
 argument-hint: search <words> | info <package> | install <package> | update [package] | remove <package> | list | outdated
 license: Apache-2.0
 ---
 
-# /hub — the Agenteca catalog in GitHub Copilot
+# /agenteca:hub — the Agenteca catalog in GitHub Copilot
 
 User request: `$ARGUMENTS`
 
@@ -20,16 +20,16 @@ Always answer in the user's language.
 
 | The user types | What you do |
 |---|---|
-| `/hub` or `/hub browse` | `catalog_uses`, then `catalog_search` with no words: show the uses and the first packages |
-| `/hub search <words>` | `catalog_search` |
-| `/hub info <package>` | `package_info` |
-| `/hub install <package>` | plan, then apply, with `add` (below) |
-| `/hub update [package]` | plan, then apply, with `update` (no package: every package) |
-| `/hub remove <package>` | plan, then apply, with `remove` |
-| `/hub list` | `npx -y @agenteca/cli@0.4.2 list` |
-| `/hub outdated` | `npx -y @agenteca/cli@0.4.2 outdated` |
+| `/agenteca:hub` or `/agenteca:hub browse` | `catalog_uses`, then `catalog_search` with no words: show the uses and the first packages |
+| `/agenteca:hub search <words>` | `catalog_search` |
+| `/agenteca:hub info <package>` | `package_info` |
+| `/agenteca:hub install <package>` | plan, then apply, with `add` (below) |
+| `/agenteca:hub update [package]` | plan, then apply, with `update` (no package: every package) |
+| `/agenteca:hub remove <package>` | plan, then apply, with `remove` |
+| `/agenteca:hub list` | `npx -y @agenteca/cli@0.4.2 list` |
+| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.4.2 outdated` |
 
-With `/hub help`, explain these subcommands in a few lines.
+With `/agenteca:hub help`, explain these subcommands in a few lines.
 
 ## Presenting results
 
