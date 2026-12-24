@@ -1,7 +1,7 @@
 ---
 name: hub
-description: Search, inspect, install, update or remove AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Use when the user types /agenteca:hub, or asks to find, install or update a shared agent, skill, command, hook or MCP server.
-argument-hint: search <words> | info <package> | install <package> | update [package] | remove <package> | list | outdated
+description: Search, inspect, install, update or remove AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Use when the user types /agenteca:hub, or asks to find, install or update a shared agent, skill, command, hook or MCP server, or a pack of them for a profession.
+argument-hint: search <words> | info <package> | packs [name] | install <package> | update [package] | remove <package> | list | outdated
 license: Apache-2.0
 ---
 
@@ -13,8 +13,8 @@ Always answer in the user's language.
 
 ## Two parts
 
-- **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`. In Copilot CLI the server's tools keep their short names.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.4.2 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
+- **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`. In Copilot CLI the server's tools keep their short names.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.1 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
 
 ## Subcommands
 
@@ -23,11 +23,13 @@ Always answer in the user's language.
 | `/agenteca:hub` or `/agenteca:hub browse` | `catalog_uses`, then `catalog_search` with no words: show the uses and the first packages |
 | `/agenteca:hub search <words>` | `catalog_search` |
 | `/agenteca:hub info <package>` | `package_info` |
+| `/agenteca:hub packs [name]` | `catalog_packs`: the packs by profession, or the packages of one pack |
 | `/agenteca:hub install <package>` | plan, then apply, with `add` (below) |
+| `/agenteca:hub install pack:<name>` | the same, for every package of a pack: `add pack:<name>` |
 | `/agenteca:hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/agenteca:hub remove <package>` | plan, then apply, with `remove` |
-| `/agenteca:hub list` | `npx -y @agenteca/cli@0.4.2 list` |
-| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.4.2 outdated` |
+| `/agenteca:hub list` | `npx -y @agenteca/cli@0.8.1 list` |
+| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.8.1 outdated` |
 
 With `/agenteca:hub help`, explain these subcommands in a few lines.
 
@@ -47,7 +49,7 @@ An agent package is text that a model will execute, sometimes with hooks and MCP
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.4.2 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.8.1 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -69,4 +71,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.4.2 search <words>` and `npx -y @agenteca/cli@0.4.2 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.8.1 search <words>` and `npx -y @agenteca/cli@0.8.1 info <package>`.
