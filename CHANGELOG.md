@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-25
+
+### Changed
+
+- The first installation of a package is faster: only the folder it needs is downloaded, not the whole git repository (`@agenteca/cli` 0.8.3).
+
 ## [0.3.6] - 2026-12-24
 
 ### Fixed
