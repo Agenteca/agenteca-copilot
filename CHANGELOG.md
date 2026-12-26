@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-26
+
+### Changed
+
+- Works in a project where the `apm` tool of Microsoft (1.0) has run, and installs the license of a skill next to it (`@agenteca/cli` 0.8.4).
+
 ## [0.3.7] - 2026-12-25
 
 ### Changed

@@ -12,7 +12,7 @@
       "name": "agenteca",
       "source": "./",
       "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
-      "version": "0.3.7"
+      "version": "0.3.8"
     }
   ]
 }
