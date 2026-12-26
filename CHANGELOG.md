@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-26
+
+### Fixed
+
+- The files that a skill or a command names outside its own folder are installed with it, in `.agents/shared/` (`@agenteca/cli` 0.8.5).
+
 ## [0.3.8] - 2026-12-26
 
 ### Changed

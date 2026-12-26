@@ -14,7 +14,7 @@ Always answer in the user's language.
 ## Two parts
 
 - **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`. In Copilot CLI the server's tools keep their short names.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.4 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.5 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
 
 ## Subcommands
 
@@ -28,8 +28,8 @@ Always answer in the user's language.
 | `/agenteca:hub install pack:<name>` | the same, for every package of a pack: `add pack:<name>` |
 | `/agenteca:hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/agenteca:hub remove <package>` | plan, then apply, with `remove` |
-| `/agenteca:hub list` | `npx -y @agenteca/cli@0.8.4 list` |
-| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.8.4 outdated` |
+| `/agenteca:hub list` | `npx -y @agenteca/cli@0.8.5 list` |
+| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.8.5 outdated` |
 
 With `/agenteca:hub help`, explain these subcommands in a few lines.
 
@@ -49,7 +49,7 @@ An agent package is text that a model will execute, sometimes with hooks and MCP
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.8.4 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.8.5 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: the tools that receive the package (`appliesTo`; `targets` lists every tool of the project), files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), the warnings (`warnings`, next to `data`), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -71,4 +71,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.8.4 search <words>` and `npx -y @agenteca/cli@0.8.4 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.8.5 search <words>` and `npx -y @agenteca/cli@0.8.5 info <package>`.
