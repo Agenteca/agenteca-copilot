@@ -33,11 +33,11 @@ Copilot CLI names plugin skills after the plugin: the command is `/agenteca:hub`
 Nothing here is hidden; this section lists all of it.
 
 - **It connects to one remote MCP server, which only reads.** Searching and reading packages goes through the Agenteca MCP server at `https://agenteca.org/mcp` (`catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`). Nothing is started on your computer for that.
-- **It runs `ahub` only to install, update or remove, and to read the private space of your company, and only with your approval.** The skill has Copilot CLI run `npx -y @agenteca/cli@0.11.0 …` in your project: `npx` downloads that exact version of [`@agenteca/cli`](https://github.com/Agenteca/agenteca-cli) and `@agenteca/core` from npm (open source, Apache-2.0). Copilot CLI asks you before each command; the skill first shows the plan (`--dry-run`) and applies it only after you agree.
+- **It runs `ahub` only to install, update or remove, and to read the private space of your company, and only with your approval.** The skill has Copilot CLI run `npx -y @agenteca/cli@0.12.0 …` in your project: `npx` downloads that exact version of [`@agenteca/cli`](https://github.com/Agenteca/agenteca-cli) and `@agenteca/core` from npm (open source, Apache-2.0). Copilot CLI asks you before each command; the skill first shows the plan (`--dry-run`) and applies it only after you agree.
 - **It fetches the git repositories of the packages you install.** `ahub` clones them with `git`. No code from a package is executed during installation.
 - **It writes files in your project, after you agree.** Installing a package writes that package's agents, skills, commands, hooks and MCP server entries into your project, plus `apm.yml` and `apm.lock.yaml`. Every write is listed in a plan first, and a file you edited by hand is never overwritten without a separate agreement.
 - **What it sends, and to whom.** The hosted MCP server receives your searches and the names of the packages you read. `ahub` contacts npm, the git hosts of the packages you install and the Agenteca catalog; after you install or update a package listed there, it tells the catalog the package name, its version and the target tool, to count installs: no identifier, no IP address kept, nothing about your project. The first time, it explains this and sends nothing. To turn it off: `ahub config set install-count off` (or `DO_NOT_TRACK=1`). Details: [agenteca.org/privacy](https://agenteca.org/privacy).
-- **It asks for no credentials.** Access to private repositories relies on your existing git configuration. If you sign in for the private space of your company (`/agenteca:hub login`, with a code that you enter on GitHub yourself), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
+- **It asks for no credentials.** Access to private repositories relies on your existing git configuration. If you sign in for the private space of your company (`/agenteca:hub login`, with a code that you enter yourself on GitHub, or on the site of your company), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
 - **It has no hooks.** The plugin itself contains one skill and the declaration of the hosted MCP server.
 
 To search, read and install through MCP tools from your own computer instead, use the local server [`@agenteca/mcp`](https://github.com/Agenteca/agenteca-mcp).
@@ -56,7 +56,7 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.3.14. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.11.0. `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes.
+Version 0.3.15. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.12.0. `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes.
 
 Tried on 21 December 2026 in Copilot CLI 1.0.129, with the commands under Install: the plugin installs with 1 skill, `copilot skill list` shows `hub`, `copilot mcp list` shows the `agenteca` server, which connects and offers its 3 tools, and `/agenteca:hub` is offered as a command. Not tried: a conversation with a model, which needs a Copilot subscription.
 

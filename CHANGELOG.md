@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.15] - 2026-12-28
+
+### Added
+
+- The site that a company has for itself: when you give its address, the assistant signs you in there, with a code that you enter on that site, and its extensions are then searched and installed like the others (`ahub` 0.12.0).
+
 ## [0.3.14] - 2026-12-28
 
 ### Added
