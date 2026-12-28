@@ -1,7 +1,7 @@
 ---
 name: hub
 description: Search, inspect, install, update or remove AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Use when the user types /agenteca:hub, or asks to find, install or update a shared agent, skill, command, hook or MCP server, or a pack of them for a profession.
-argument-hint: search <words> | info <package> | packs [name] | install <package> | update [package] | remove <package> | list | outdated
+argument-hint: search <words> | info <package> | packs [name] | install <package> | update [package] | remove <package> | list | outdated | login | spaces
 license: Apache-2.0
 ---
 
@@ -14,7 +14,7 @@ Always answer in the user's language.
 ## Two parts
 
 - **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`. In Copilot CLI the server's tools keep their short names.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.10.2 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.11.0 <command>` (or `ahub <command>` if the user installed it). GitHub Copilot asks the user before running each command.
 
 ## Subcommands
 
@@ -28,8 +28,10 @@ Always answer in the user's language.
 | `/agenteca:hub install pack:<name>` | the same, for a pack: `add pack:<name>` takes what the pack ticks; with `--only <name>,<name>`, the ones the user chose among those `catalog_packs` lists |
 | `/agenteca:hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/agenteca:hub remove <package>` | plan, then apply, with `remove` |
-| `/agenteca:hub list` | `npx -y @agenteca/cli@0.10.2 list` |
-| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.10.2 outdated` |
+| `/agenteca:hub list` | `npx -y @agenteca/cli@0.11.0 list` |
+| `/agenteca:hub outdated` | `npx -y @agenteca/cli@0.11.0 outdated` |
+| `/agenteca:hub login` | sign the user in, for the private space of their company (below) |
+| `/agenteca:hub spaces` | `npx -y @agenteca/cli@0.11.0 spaces`: the private spaces of the user, and what they accept from the public catalog |
 
 With `/agenteca:hub help`, explain these subcommands in a few lines.
 
@@ -43,13 +45,21 @@ Show search results the way the Agenteca site does: one short card per package, 
 
 Do not invent ratings, download counts or other details the results do not give. A catalog package is installed as `name@agenteca`; a package can also be named `owner/repo`, `owner/repo@tag` or a git URL.
 
+## The private space of a company
+
+A company can show its own extensions to its people in a private space of Agenteca. The `agenteca` MCP server knows only the public catalog. `ahub` also reads the spaces of the user, once they have signed in.
+
+- **Searching**: when the user asks for the extensions of their company, or is in a space, use `npx -y @agenteca/cli@0.11.0 search <words>` and `npx -y @agenteca/cli@0.11.0 info <package>` instead of `catalog_search` and `package_info`. The extensions of the space come first. They are installed with the name shown (`<name>@<space>`), plan first like the others.
+- **Signing in**: only if the user asks for it, or agrees when `ahub` says it is needed. Run `npx -y @agenteca/cli@0.11.0 login --begin`, then give the user the address and the code it prints. The user enters the code on GitHub, not you. When they say it is done, run `npx -y @agenteca/cli@0.11.0 login --finish`. Never ask for a password or a token.
+- **`NOT_ACCEPTED` error**: the space does not let the user install this package from the public catalog. Say so, and that an administrator of the space can accept it. Do not look for another way, such as its git repository, a copy of its files or signing out.
+
 ## The one hard rule: plan first, consent second
 
 An agent package is text that a model will execute, sometimes with hooks and MCP servers that start programs. Treat it as code.
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.10.2 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.11.0 add pdf@agenteca --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: the tools that receive the package (`appliesTo`; `targets` lists every tool of the project), files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), the warnings (`warnings`, next to `data`), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -71,4 +81,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.10.2 search <words>` and `npx -y @agenteca/cli@0.10.2 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.11.0 search <words>` and `npx -y @agenteca/cli@0.11.0 info <package>`.
