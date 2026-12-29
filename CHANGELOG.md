@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.17] - 2026-12-29
+
+### Changed
+
+- Runs `@agenteca/cli` 0.14.0, which also counts, anonymously, the installations that fail and the extensions that are removed. The skill says that its one-time note can come after one of these too.
+
 ## [0.3.16] - 2026-12-29
 
 ### Added
