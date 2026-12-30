@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The README says everything `ahub` counts: since its version 0.14, also the packages removed and the installs that fail, not only the installs. Nothing changes in what is sent.
+
 ## [0.3.18] - 2026-12-30
 
 ### Fixed
