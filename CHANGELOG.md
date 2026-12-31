@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.19] - 2026-12-31
+
+### Changed
+
+- Runs `ahub` 0.15.0: the plan says in plain words what will not be installed, such as the hooks that start a script of the extension, and an extension that calls its own skills, agents or commands by its name finds them once installed.
+
 ### Fixed
 
 - The README says everything `ahub` counts: since its version 0.14, also the packages removed and the installs that fail, not only the installs. Nothing changes in what is sent.
