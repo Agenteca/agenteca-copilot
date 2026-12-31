@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.21] - 2027-01-01
+
+### Fixed
+
+- Runs `ahub` 0.16.1: GitHub Copilot sees the MCP servers installed for it in a project that also uses Claude Code, and once an extension is installed, `ahub` gives an example of what you can now ask.
+
 ## [0.3.20] - 2026-12-31
 
 ### Security
