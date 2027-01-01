@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.26] - 2027-01-01
+
+### Fixed
+
+- `ahub` 0.19.2: removing a package now removes its MCP servers whatever their name, and a hostile address no longer holds up the command.
+
 ## [0.3.25] - 2027-01-01
 
 ### Fixed
