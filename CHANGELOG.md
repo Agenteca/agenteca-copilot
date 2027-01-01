@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.23] - 2027-01-01
+
+### Changed
+
+- Uses `ahub` 0.18.0, which can also install for Windsurf, Kiro, Zed, Cline and every other assistant that reads the shared folder `.agents/skills`. What an assistant does not get from a package is now said once, in plain words.
+
 ## [0.3.22] - 2027-01-01
 
 ### Changed
