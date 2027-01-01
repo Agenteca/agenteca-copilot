@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.24] - 2027-01-01
+
+### Added
+
+- `/hub audit`, or “check what I have installed”: looks again at the extensions already installed, with `ahub` 0.19.0. It says which ones hold a known trap or were withdrawn from the catalog, and which files changed or are missing. It changes nothing.
+
 ## [0.3.23] - 2027-01-01
 
 ### Changed
