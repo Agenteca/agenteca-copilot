@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.25] - 2027-01-01
+
+### Fixed
+
+- `ahub` 0.19.1: some online services (PostHog, for example) gave an address that only Claude Code could read, and now work in the other assistants; when a service needs the address of your own server or a key, `ahub` says which one. A package that the catalog withdrew is named when you add or update something.
+
 ## [0.3.24] - 2027-01-01
 
 ### Added
